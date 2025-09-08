@@ -1,0 +1,77 @@
+{% extends 'quotes/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">Добавить новую цитату</h3>
+            </div>
+            <div class="card-body">
+
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    <strong>Ошибки:</strong>
+                    <ul>
+                        {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Источник цитаты</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {{ form.source_name }}
+                                {% if form.source_name.errors %}
+                                    <div class="text-danger">{{ form.source_name.errors }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.source_type }}
+                                {% if form.source_type.errors %}
+                                    <div class="text-danger">{{ form.source_type.errors }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Текст цитаты</label>
+                        {{ form.text }}
+                        {% if form.text.errors %}
+                            <div class="text-danger">{{ form.text.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Вес цитаты</label>
+                        <div class="input-group">
+                            <span class="input-group-text"></span>
+                            {{ form.weight }}
+                        </div>
+                        <div class="form-text">Чем больше вес, тем чаще цитата будет показываться</div>
+                        {% if form.weight.errors %}
+                            <div class="text-danger">{{ form.weight.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                             Сохранить цитату
+                        </button>
+                        <a href="{% url 'quotes:random_quote' %}" class="btn btn-secondary">
+                             Назад к цитатам
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

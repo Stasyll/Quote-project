@@ -1,0 +1,40 @@
+/* quotes/static/quotes/css/style.css */
+.quote-card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.quote-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn-like, .btn-dislike {
+    transition: all 0.2s ease;
+}
+
+.btn-like:hover {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.btn-dislike:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.blockquote {
+    border-left: 4px solid #0d6efd;
+    padding-left: 1rem;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.card-header {
+    font-weight: 500;
+}
+
+.badge {
+    font-size: 0.8rem;
+}

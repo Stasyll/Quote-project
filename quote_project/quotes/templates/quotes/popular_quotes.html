@@ -1,0 +1,62 @@
+{% extends 'quotes/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Топ-10 популярных цитат</h2>
+            <span class="badge bg-primary fs-6">Рейтинг: лайки - дизлайки</span>
+        </div>
+
+        {% if quotes %}
+        <div class="row">
+            {% for quote in quotes %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 quote-card">
+                    <div class="card-body">
+                        <blockquote class="blockquote">
+                            <p class="fs-5">"{{ quote.text }}"</p>
+                            <footer class="blockquote-footer mt-2">
+                                <strong>{{ quote.source }}</strong>
+                            </footer>
+                        </blockquote>
+                        
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="badge bg-success">{{ quote.likes }}</span>
+                                    <span class="badge bg-danger ms-2">{{ quote.dislikes }}</span>
+                                    <span class="badge bg-info ms-2">{{ quote.views }}</span>
+                                    <span class="badge bg-warning ms-2">Вес: {{ quote.weight }}</span>
+                                </div>
+                                <div class="text-end">
+                                    <strong class="text-primary">Рейтинг: {{ quote.popularity_score }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <small class="text-muted">
+                            Добавлено: {{ quote.created_at|date:"d.m.Y H:i" }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center">
+            <h4>Пока нет цитат</h4>
+            <p>Цитаты еще не получили оценки</p>
+            <a href="{% url 'quotes:random_quote' %}" class="btn btn-primary">Перейти к цитатам</a>
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-4">
+            <a href="{% url 'quotes:random_quote' %}" class="btn btn-primary">
+                Назад к случайным цитатам
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'quotes/base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4"> Дашборд статистики</h2>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center bg-primary text-white">
+                    <div class="card-body">
+                        <h5> Всего цитат</h5>
+                        <h3>{{ total_quotes }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-success text-white">
+                    <div class="card-body">
+                        <h5>Просмотры</h5>
+                        <h3>{{ total_views }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-info text-white">
+                    <div class="card-body">
+                        <h5>Лайки</h5>
+                        <h3>{{ total_likes }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center bg-warning text-white">
+                    <div class="card-body">
+                        <h5>Дизлайки</h5>
+                        <h3>{{ total_dislikes }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5>Топ-5 по рейтингу</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for quote in most_popular %}
+                        <div class="mb-3 p-2 border rounded">
+                            <small>"{{ quote.text|truncatewords:10 }}"</small>
+                            <div class="d-flex justify-content-between mt-1">
+                                <span class="badge bg-success">+{{ quote.popularity_score }}</span>
+                                <small class="text-muted">{{ quote.source }}</small>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted">Нет данных</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5>Топ-5 по просмотрам</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for quote in most_viewed %}
+                        <div class="mb-3 p-2 border rounded">
+                            <small>"{{ quote.text|truncatewords:10 }}"</small>
+                            <div class="d-flex justify-content-between mt-1">
+                                <span class="badge bg-info"> {{ quote.views }}</span>
+                                <small class="text-muted">{{ quote.source }}</small>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted">Нет данных</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5>Последние 5</h5>
+                    </div>
+                    <div class="card-body">
+                        {% for quote in most_recent %}
+                        <div class="mb-3 p-2 border rounded">
+                            <small>"{{ quote.text|truncatewords:10 }}"</small>
+                            <div class="d-flex justify-content-between mt-1">
+                                <small class="text-muted">{{ quote.created_at|date:"d.m.Y" }}</small>
+                                <small class="text-muted">{{ quote.source }}</small>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-muted">Нет данных</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'quotes:random_quote' %}" class="btn btn-primary">
+                Назад к цитатам
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

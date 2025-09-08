@@ -1,0 +1,73 @@
+{% extends 'quotes/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        {% if quote %}
+        <div class="card quote-card">
+            <div class="card-body text-center">
+                <blockquote class="blockquote mb-4">
+                    <p class="fs-4">"{{ quote.text }}"</p>
+                    <footer class="blockquote-footer mt-3">
+                        <strong>{{ quote.source }}</strong> 
+                        <small class="text-muted">(Вес: {{ quote.weight }})</small>
+                    </footer>
+                </blockquote>
+                
+                <div class="d-flex justify-content-center gap-3 mb-3">
+                    <button class="btn btn-success like-btn" data-quote-id="{{ quote.id }}">
+                        <span class="likes-count">{{ quote.likes }}</span>
+                    </button>
+                    <button class="btn btn-danger dislike-btn" data-quote-id="{{ quote.id }}">
+                        <span class="dislikes-count">{{ quote.dislikes }}</span>
+                    </button>
+                </div>
+                
+                <div class="text-muted">
+                    Просмотров: {{ quote.views }}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info text-center">
+            <h4>Пока нет цитат</h4>
+            <p>Будьте первым, кто добавит цитату!</p>
+            <a href="{% url 'quotes:add_quote' %}" class="btn btn-primary">Добавить первую цитату</a>
+        </div>
+        {% endif %}
+        
+        <div class="text-center mt-4">
+            <a href="{% url 'quotes:random_quote' %}" class="btn btn-primary btn-lg">
+                Следующая цитата
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.like-btn, .dislike-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const quoteId = this.dataset.quoteId;
+            const isLike = this.classList.contains('like-btn');
+            const url = isLike ? '{% url "quotes:like_quote" 0 %}'.replace('0', quoteId) 
+                              : '{% url "quotes:dislike_quote" 0 %}'.replace('0', quoteId);
+            
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.querySelector('.likes-count').textContent = data.likes;
+                document.querySelector('.dislikes-count').textContent = data.dislikes;
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    });
+});
+</script>
+{% endblock %}
